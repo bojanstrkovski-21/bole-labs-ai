@@ -72,3 +72,6 @@ needs all three kept in sync: `~/.config/quickshell-scripts|quickshell`
 checkout itself — a plain `scp`/`rsync`, user-owned, no sudo needed for
 this one either). See [[project_dwm-quickshell]]'s own `CLAUDE.md` for
 the full three-copy rule.
+
+**Quickshell-only deploy without a dwm compile (Session 61, 2026-11-15):** `make install-quickshell` (new Makefile target; `make install` calls it too) installs ONLY the QSCOMMANDS helpers to /usr/local/bin, the three installer scripts to `~/.local/share/chadboki-qswm/scripts` and the QML to `~/.config/quickshell`, in that order (helper first, so the QML never reloads before the script that has its new verbs). It reads from the checkout, so the full routine for uncommitted work is: sync repo -> checkout with `rsync -rlc --exclude st-terminal/config.h <repo>/chadboki-qswm/ ~/.config/chadboki-qswm/`, then the user runs `sudo make -C ~/.config/chadboki-qswm install-quickshell`. Control Center -> Setup -> Update -> Desktop does the same automatically after a pull when only `quickshell-scripts/`, `quickshell-configs/` or `install-scripts/` changed, but it refuses a dirty dev repo. Before inventing a new deploy script, check the Makefile and `run_update_desktop` first -- they already did most of it. See [[project_dwm-quickshell]].
+

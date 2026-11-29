@@ -44,6 +44,7 @@ Shared across all projects/tools (Claude, Codex, Copilot). One file per fact.
 - [project_dwm_quickshell_wifi_radio_manual_only.md](project_dwm_quickshell_wifi_radio_manual_only.md) — dwm-quickshell Wi-Fi radio is manual-only
 - [project_dwm_quickshell_editors_theming_phase.md](project_dwm_quickshell_editors_theming_phase.md) — Phase 3 editor theming done: VSCode/Zed/Sublime/Geany/Xed/Kate
 - [project_gui_status.md](project_gui_status.md) — Dev state of the arch-boki-post-install GUI tool — done vs pending
+- [project_map_util.md](project_map_util.md) — map-util is one Pages site for the Linutil map and the Arch-Boki post-install map
 - [project-import-export.md](project-import-export.md) — Student Excel import/export feature — fields, routes, normalization
 - [project-kniga-za-posta.md](project-kniga-za-posta.md) — kniga-za-posta — postal package log web app (Flask + SQLite)
 - [project-ministries.md](project-ministries.md) — Ministries admin feature — table, routes, link to certificate form
@@ -146,3 +147,13 @@ Shared across all projects/tools (Claude, Codex, Copilot). One file per fact.
 - [reference_live_checkout_picker_setting_reset_by_copy.md](reference_live_checkout_picker_setting_reset_by_copy.md) — A setting a picker edits in the live checkout (e.g. the theme #include…
 - [reference_qml_repeater_integer_model_count_change_rebuilds_delegates.md](reference_qml_repeater_integer_model_count_change_rebuilds_delegates.md) — Repeater with an integer model…
 - [reference_qml_layout_hidden_item_measures_zero.md](reference_qml_layout_hidden_item_measures_zero.md) — QML layouts skip invisible children: a size measured in a hidden Loader slot is 0, so never derive its visibility from it
+- [reference_qml_listview_new_array_model_resets_scroll.md](reference_qml_listview_new_array_model_resets_scroll.md) — A ListView given a new array every refresh jumps to the top; feed an integer count and read rows by index
+- [feedback_install_helper_before_deploying_qml_that_needs_it.md](feedback_install_helper_before_deploying_qml_that_needs_it.md) — Helper script format change: hand over the sudo cp before/with the QML deploy, or keep the QML tolerant
+- [reference_tmp_scratchpad_is_tmpfs_for_disk_io_tests.md](reference_tmp_scratchpad_is_tmpfs_for_disk_io_tests.md) — Scratchpad in /tmp is tmpfs: disk-speed tests must write under /var/tmp
+- [reference_test_victim_ignoring_sigterm_survives_cleanup.md](reference_test_victim_ignoring_sigterm_survives_cleanup.md) — A test process trapping TERM survives a TERM-based cleanup; kill -KILL and re-check ps
+
+- [reference_gtk_builtin_stylesheet_hardcoded_hex_define_color_not_enough.md](reference_gtk_builtin_stylesheet_hardcoded_hex_define_color_not_enough.md) — GTK built-in dark CSS is hard-coded hex; @define-color alone leaves greys, recolor a copy
+- [feedback_new_paths_chadboki_qswm_not_dwm_titus.md](feedback_new_paths_chadboki_qswm_not_dwm_titus.md) — New dwm-quickshell things use the chadboki-qswm name and ~/.local/share/chadboki-qswm/, never dwm-titus or ~/.cache
+- [reference_ps_grep_kill_loop_kills_own_shell.md](reference_ps_grep_kill_loop_kills_own_shell.md) — `ps | grep NAME | kill` kills the tool's own bash (NAME is in its command line); use pgrep -x
+- [project_arc_boki_util.md](project_arc_boki_util.md) — arc-boki-util: standalone MIT derivative of linutil (arch-boki-util/), Arch-only tabs ported from the gum TUI; layout, decisions, phase status
+- [feedback_show_me_means_open_a_kitty_window.md](feedback_show_me_means_open_a_kitty_window.md) — "show me" = open the build in a new kitty window on his display (windows open ~95x38); my renders only approximate

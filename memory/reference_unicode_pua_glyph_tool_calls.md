@@ -21,3 +21,6 @@ string-replace, write), then immediately verify by re-reading the file's
 actual bytes back out (`[f'U+{ord(c):04X}' for c in extracted_string]`)
 before trusting it landed correctly. Same applies to embedding a glyph
 via Bash echo/heredoc — verify the codepoint landed, don't assume.
+
+**Also (Session 55):** typing a codepoint from memory can pick a different glyph that renders fine. U+F0511 is a thumbs-down; the thermometer is U+F050F. Copy the codepoint from the bytes of an existing line (`od -c`, or the python regex over `[\ue000-\uf8ff\U000f0000-\U000fffff]`) and look at the screenshot, not just the lint.
+
