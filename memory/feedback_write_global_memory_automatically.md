@@ -24,3 +24,6 @@ doc. The project doc updates (`memory/PROJECT.md`, `CLAUDE.md`) and proposed
 rule changes are also written directly; just report what was written. Git
 commits and pushes stay forbidden unless asked ([[feedback_git-security-discipline]]).
 See [[feedback-session-workflow]].
+
+**Extended 2026-12-09:** the same goes for project-doc bookkeeping (CLAUDE.md rule lines, memory/PROJECT.md,
+to-do file moves): make the edit directly and report it, do not ask first. Code and git still need an ask.
