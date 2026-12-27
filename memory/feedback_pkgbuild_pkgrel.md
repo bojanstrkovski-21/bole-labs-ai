@@ -21,3 +21,5 @@ changed between package builds.
 **How to apply:** after confirming a sync is clean (see [[project-categories-fork]]),
 suggest incrementing `pkgrel` by 1 from its last committed value before the
 user rebuilds/publishes the package.
+
+**Update 2026-12-13:** upstream `meson.build` moved to `2.1.2-dev`, so `pkgver` was bumped 2.0.0 -> 2.1.2 (strip `-dev`; hyphens are illegal in pkgver) and `pkgrel` reset to 1. Rule: pkgver tracks meson.build; pkgrel increments only while pkgver is unchanged, and resets to 1 when pkgver changes.
