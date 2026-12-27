@@ -116,14 +116,14 @@ new_project() {
   [[ -e "$dir" ]] && { printf 'error: %s already exists\n' "$dir" >&2; exit 1; }
 
   run mkdir -p "$dir/.github/prompts"
-  run cp -r "$agents_root/copilot/prompts/." "$dir/.github/prompts/"
+  run cp -R "$agents_root/copilot/prompts/." "$dir/.github/prompts/"
   run cp "$agents_root/copilot/copilot-instructions.md" "$dir/.github/copilot-instructions.md"
   run bash -c "sed 's/project=your-project-name/project=$name/' '$agents_root/copilot/set-git-cred.sh' > '$dir/set-git-cred.sh'"
   run cp "$agents_root/copilot/push.sh" "$dir/push.sh"
   run chmod +x "$dir/set-git-cred.sh" "$dir/push.sh"
 
   if [[ "$style" == "full" ]]; then
-    run cp -r "$agents_root/docs/project-docs/." "$dir/"
+    run cp -R "$agents_root/docs/project-docs/." "$dir/"
   else
     run bash -c "sed 's/{{PROJECT_NAME}}/$name/g' '$agents_root/docs/PROJECT.template.md' > '$dir/PROJECT.md'"
   fi

@@ -50,7 +50,7 @@ for skill_dir in "$repo_root"/skills/*/; do
   [[ "$(sed -n '1p' "$skill_file")" == "---" ]] || fail "$rel/SKILL.md has no YAML front matter"
   declared="$(sed -n '2,/^---$/s/^name: //p' "$skill_file" | sed -n '1p')"
   [[ "$declared" == "$name" ]] || fail "$rel/SKILL.md name '$declared' does not match its directory"
-  sed -n '2,/^---$/p' "$skill_file" | grep -q '^description: .\+' || fail "$rel/SKILL.md has no description"
+  grep -q '^description: .\+' < <(sed -n '2,/^---$/p' "$skill_file") || fail "$rel/SKILL.md has no description"
   ! grep -q '\[TODO:' "$skill_file" || fail "$rel/SKILL.md contains TODO placeholders"
   [[ -f "$skill_dir/agents/openai.yaml" ]] || fail "$rel has no agents/openai.yaml"
 done
@@ -130,7 +130,7 @@ fi
 
 # Runtime state and credentials must not be tracked.
 if git -C "$repo_root" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-  if git -C "$repo_root" ls-files | grep -Eq '(^|/)(auth\.json|history\.jsonl|installation_id|\.env|.*\.sqlite(-shm|-wal)?)$'; then
+  if grep -Eq '(^|/)(auth\.json|history\.jsonl|installation_id|\.env|.*\.sqlite(-shm|-wal)?)$' < <(git -C "$repo_root" ls-files); then
     fail "tracked runtime or credential files detected"
   fi
 fi

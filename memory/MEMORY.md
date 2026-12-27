@@ -175,3 +175,9 @@ Keep this index under about 24 KB (the loader cuts everything after that): one l
 - [reference-chris-titus-titstack](reference_chris_titus_titstack.md) — titstack AI workflow, his mdBook use (linux-book-publish)
 - [reference-boki-push-scripts](reference_boki_push_scripts.md) — owner's push.sh and set-git-cred.sh templates; Claude never runs them
 - [linux-mint-edit](project-linux-mint-edit.md) — Two Mint Chadwm trees compared; mint-chadwm is the newer installer
+- [void-boki-qtile](project-void-boki-qtile.md) — qtile port to Void, live vs staged config, docs to read
+- [void-boki-qtile session log](session-log-void-boki-qtile.md) — dated history of every session on the Void qtile port
+- [void-boki-qtile launchpad](launchpad-progress.md) — launcher groups, dock launcher, screenshot dropdown, theming state
+- [void-boki-qtile control center](control-center.md) — pages built, settings file, Keep/Revert, test rules
+- [mirror live and staged](mirror-live-and-staged.md) — every qtile config change goes in ~/.config/qtile and port/qtile
+- [don't assume, measure first](dont-assume-measure-first.md) — check evidence first; short replies; never send keys/clicks into user windows
